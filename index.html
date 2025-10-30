@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Converter & Finder</title>
+</head>
+<body>
+
+<div style="width: 350px; padding: 15px;">
+
+    <h3>Age to Days</h3>
+    <label>Enter Age</label><br>
+    <input type="text" id="ageInput"><br><br>
+    <button onclick="convertAgeToDays()">Convert</button><br><br>
+    <label>Result</label><br>
+    <input type="text" id="ageResult"><br><br>
+
+    <h3>Hours to Seconds</h3>
+    <label>Enter Hours</label><br>
+    <input type="text" id="hoursInput"><br><br>
+    <button onclick="convertHoursToSeconds()">Convert</button><br><br>
+    <label>Result</label><br>
+    <input type="text" id="hoursResult"><br><br>
+
+    <h3>Find Next in Array</h3>
+    <label>Enter Array (1,2,3)</label><br>
+    <input type="text" id="arrayInput"><br><br>
+
+    <label>Enter Target Number</label><br>
+    <input type="text" id="targetInput"><br><br>
+
+    <button onclick="findNextInArray()">Find Next</button><br><br>
+    <label>Result</label><br>
+    <input type="text" id="arrayResult"><br><br>
+
+    <h3>Find Next Single Value</h3>
+    <label>Enter Number</label><br>
+    <input type="text" id="singleInput"><br><br>
+    <button onclick="findNextSingle()">Find Next</button><br><br>
+    <label>Result</label><br>
+    <input type="text" id="singleResult"><br><br>
+
+    <!--  Capitalize Name (now last) -->
+    <h3>Capitalize Name</h3>
+    <label>Enter Name (lowercase only)</label><br>
+    <input type="text" id="nameInput"><br><br>
+    <button onclick="capitalizeName()">Convert</button><br><br>
+    <label>Result</label><br>
+    <input type="text" id="nameResult"><br>
+
+ <h3>BMI Calculator</h3>
+<label>Enter Weight (kg)</label><br>
+<input type="text" id="weightInput"><br><br>
+
+<label>Enter Height (meters, e.g., 1.75)</label><br>
+<input type="text" id="heightInput"><br><br>
+
+<button onclick="calculateBMI()">Calculate BMI</button><br><br>
+
+<label>Result</label><br>
+<input type="text" id="bmiResult"><br><br>
+
+<h3>Random Array — First & Last Element</h3>
+
+<label>Generated Array</label><br>
+<input type="text" id="randArray" readonly><br><br>
+
+<button onclick="pickFirstLast()">Generate Array</button><br><br>
+
+<label>First Element</label><br>
+<input type="text" id="firstElement" readonly><br><br>
+
+<label>Last Element</label><br>
+<input type="text" id="lastElement" readonly><br><br>
+
+<h3>Add Two Numbers</h3>
+
+<label>Enter First Number</label><br>
+<input type="text" id="addNum1"><br><br>
+
+<label>Enter Second Number</label><br>
+<input type="text" id="addNum2"><br><br>
+
+<label>Result</label><br>
+<input type="text" id="addResult" readonly><br><br>
+
+</div>
+
+<script>
+function convertAgeToDays() {
+    var age = parseFloat(document.getElementById("ageInput").value);
+    if(isNaN(age) || age < 0){
+        document.getElementById("ageResult").value = "Invalid";
+        return;
+    }
+    var days = age * 365.25;
+    document.getElementById("ageResult").value = days.toFixed(2);
+}
+
+function convertHoursToSeconds() {
+    var hours = parseFloat(document.getElementById("hoursInput").value);
+    if(isNaN(hours) || hours < 0){
+        document.getElementById("hoursResult").value = "Invalid";
+        return;
+    }
+    document.getElementById("hoursResult").value = hours * 3600;
+}
+
+function findNextInArray() {
+    var arr = document.getElementById("arrayInput").value
+        .split(",").map(Number).filter(n => !isNaN(n));
+    var target = parseFloat(document.getElementById("targetInput").value);
+
+    if(arr.length === 0 || isNaN(target)){
+        document.getElementById("arrayResult").value = "Invalid";
+        return;
+    }
+
+    var index = arr.indexOf(target);
+    if(index === -1 || index + 1 >= arr.length){
+        document.getElementById("arrayResult").value = "No value";
+    } else {
+        document.getElementById("arrayResult").value = arr[index + 1];
+    }
+}
+
+function findNextSingle() {
+    var val = parseFloat(document.getElementById("singleInput").value);
+    if(isNaN(val)){
+        document.getElementById("singleResult").value = "Invalid";
+        return;
+    }
+    document.getElementById("singleResult").value = val + 1;
+}
+
+// Capitalize Name function
+function capitalizeName() {
+    var name = document.getElementById("nameInput").value.trim();
+    if(name === ""){
+        document.getElementById("nameResult").value = "Invalid";
+        return;
+    }
+    var result = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+    document.getElementById("nameResult").value = result;
+}
+function calculateBMI() {
+    var weight = parseFloat(document.getElementById("weightInput").value);
+    var height = parseFloat(document.getElementById("heightInput").value);
+
+    if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        document.getElementById("bmiResult").value = "Invalid";
+        return;
+    }
+
+    var bmi = weight / (height * height);
+    document.getElementById("bmiResult").value = bmi.toFixed(2);
+}
+function pickFirstLast() {
+    var size = Math.floor(Math.random() * 6) + 5; 
+    var arr = [];
+
+    for (var i = 0; i < size; i++) {
+        arr.push(Math.floor(Math.random() * 100)); 
+    }
+
+    document.getElementById("randArray").value = arr;
+
+    document.getElementById("firstElement").value = arr[0];
+    document.getElementById("lastElement").value = arr[arr.length - 1];
+}
+// Add Two Numbers with Event Handling
+document.getElementById("addNum1").addEventListener("input", function () {
+    document.getElementById("addResult").value = "NaN";
+});
+
+document.getElementById("addNum2").addEventListener("input", function () {
+    var a = parseFloat(document.getElementById("addNum1").value);
+    var b = parseFloat(document.getElementById("addNum2").value);
+
+    if (!isNaN(a) && !isNaN(b)) {
+        document.getElementById("addResult").value = a + b;
+    }
+});
+
+</script>
+
+</body>
+</html>
